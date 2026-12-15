@@ -1,0 +1,53 @@
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+.envrc
+*.env
+*.env.*
+!.env.example
+.netrc
+.pypirc
+api-key
+*-api-key
+*-check.json
+credentials*.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local recordings and history
+recordings/
+*.wav
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+
+# Python and local installs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.local/
+*.deb
+
+# Workspace and editor metadata
+/.agents/
+/.aws/
+/.codex/
+/.config/
+/.vscode/
+/.idea/
+.DS_Store
