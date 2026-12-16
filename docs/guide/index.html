@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dictate, Manage Recordings, and Troubleshoot · Dictation Desk</title>
+  <meta name="description" content="Learn how to dictate with Core, paste into Linux apps, recover saved WAVs, read local word statistics, and troubleshoot Dictation Desk on GNOME Wayland.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#131024">
+  <link rel="canonical" href="https://sigmakib2.github.io/dictation-desk/guide/">
+  <link rel="icon" href="../assets/core.png" type="image/png">
+  <link rel="alternate" href="../llms.txt" type="text/plain" title="Dictation Desk documentation index for AI agents">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dictation Desk">
+  <meta property="og:title" content="Dictate, Manage Recordings, and Troubleshoot · Dictation Desk">
+  <meta property="og:description" content="Learn how to dictate with Core, paste into Linux apps, recover saved WAVs, read local word statistics, and troubleshoot Dictation Desk on GNOME Wayland.">
+  <meta property="og:url" content="https://sigmakib2.github.io/dictation-desk/guide/">
+  <meta property="og:image" content="https://sigmakib2.github.io/dictation-desk/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dictation Desk · Voice typing for GNOME Wayland, with the Core mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://sigmakib2.github.io/dictation-desk/guide/#page",
+      "url": "https://sigmakib2.github.io/dictation-desk/guide/",
+      "name": "Dictate, Manage Recordings, and Troubleshoot · Dictation Desk",
+      "description": "Learn how to dictate with Core, paste into Linux apps, recover saved WAVs, read local word statistics, and troubleshoot Dictation Desk on GNOME Wayland.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/#website"
+      },
+      "about": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/guide/#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigmakib2.github.io/dictation-desk/#website",
+      "url": "https://sigmakib2.github.io/dictation-desk/",
+      "name": "Dictation Desk",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigmakib2.github.io/dictation-desk/guide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dictation Desk",
+          "item": "https://sigmakib2.github.io/dictation-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "User guide",
+          "item": "https://sigmakib2.github.io/dictation-desk/guide/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../assets/core.png" width="36" height="36" alt=""> Dictation Desk</a>
+    <nav aria-label="Main navigation">
+      <a href="../">Overview</a>
+      <a href="../install/">Install</a>
+      <a href="../providers/">Providers</a>
+      <a href="../guide/" aria-current="page">User guide</a>
+      <a class="repo" href="https://github.com/Sigmakib2/dictation-desk"><img src="../assets/github-invertocat-white.svg" width="16" height="16" alt=""> GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Dictation Desk</a><span aria-hidden="true">/</span><span aria-current="page">User guide</span></nav>
+
+    <article class="doc">
+      <header class="doc-header">
+        <h1>Use and troubleshoot Dictation Desk</h1>
+        <p>Learn how to record with Core, find your transcripts, and recover an existing clip when paste or transcription fails.</p>
+        <nav class="document-links" aria-label="On this page">
+          <ul><li><a href="#record">Record and paste</a></li><li><a href="#history">Recording history and word counts</a></li><li><a href="#data">Local files and cloud transcription</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+        </nav>
+      </header>
+
+      <section aria-labelledby="record">
+        <h2 id="record">Record and paste with Core</h2>
+        <ol class="steps">
+          <li><a href="../providers/#configure">Verify and select a provider</a>, then choose <strong>Show Dictate</strong>.</li>
+          <li>Click in the target text field to place your text cursor. Click the waveform under Core to start recording and speak. Click the square to stop. A recording can run for up to two minutes.</li>
+          <li>Keep the intended text field focused while the app transcribes. Dictation Desk attempts to paste at your text cursor. Core’s notification previews the transcript and offers a <strong>Copy</strong> button for manual paste.</li>
+        </ol>
+        <p>Drag Core itself to move the floating control. Use its grid button to reopen the main Dictation Desk window.</p>
+      </section>
+
+      <section aria-labelledby="history">
+        <h2 id="history">Recording history and word counts</h2>
+        <p><strong>Recordings</strong> lists saved clips, their status, and available transcripts. Select a clip to play its audio or copy the transcript. To try another transcription model, switch providers and use <strong>Retry transcription</strong> on the same clip.</p>
+        <p><strong>Dashboard</strong> shows words in saved transcripts over time and ranks repeated words. These counts describe the stored transcript text, so they can differ from the exact words spoken or the text you ultimately paste. Retrying a clip can change its contribution to the counts.</p>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">Local files and cloud transcription</h2>
+        <p>Dictation Desk saves the WAV before sending it to your selected provider. The provider processes the clip under its own terms. The app stores returned transcripts and computes the dashboard on your device.</p>
+        <dl class="facts paths">
+          <dt>WAV recordings</dt><dd><code>~/.local/share/gemini-flow/recordings/</code></dd>
+          <dt>Transcript history</dt><dd><code>~/.local/share/gemini-flow/history.sqlite3</code></dd>
+          <dt>Keys and preferences</dt><dd><code>~/.config/gemini-flow/</code></dd>
+        </dl>
+        <p>These are the default paths. If <code>XDG_DATA_HOME</code> or <code>XDG_CONFIG_HOME</code> is set, Dictation Desk uses that location for its corresponding <code>gemini-flow/</code> subdirectory. <strong>Open recordings folder</strong> in the main window opens the audio directory.</p>
+      </section>
+
+      <section aria-labelledby="troubleshooting">
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <h3 id="mic">Core opens, but audio is missing or silent</h3>
+        <p>Check that GNOME <strong>Settings → Sound → Input</strong> shows the intended microphone and a moving input meter. Check that <code>command -v pw-record</code> returns a path and try another short clip. Play the clip from <strong>Recordings</strong> before changing providers.</p>
+        <h3 id="transcription">A clip is saved, but there is no transcript</h3>
+        <p>Check your network and <a href="../providers/#errors">test the provider key and access</a>. If recording contains speech, retry the saved file after correcting the provider setup.</p>
+        <h3 id="paste">The transcript is ready, but the text field is empty</h3>
+        <p>With the field focused, select <strong>Copy</strong> in Core’s preview or <strong>Copy transcript</strong> in Recordings, then paste manually. Most text editors use <kbd>Ctrl</kbd>+<kbd>V</kbd>. Many terminal emulators use <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>.</p>
+        <h3 id="launcher">The launcher fails after moving the checkout</h3>
+        <p>Run <code>/usr/bin/python3 install.py</code> from the new location. If the issue persists, see <a href="../install/#update">how to start the app from a terminal</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <a href="../">Dictation Desk</a>
+    <div><a href="../llms.txt">Agent documentation</a><a href="https://github.com/Sigmakib2/dictation-desk">Source on GitHub</a><a href="https://github.com/Sigmakib2/dictation-desk/issues">Report an issue</a></div>
+  </footer>
+</body>
+</html>

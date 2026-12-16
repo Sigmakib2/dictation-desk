@@ -2,7 +2,7 @@
 
 Dictation Desk is a Python desktop app for **voice typing on GNOME Wayland**. Use the waveform button below the floating Core mascot to record and transcribe. It supports **Groq Whisper, Gemini, AssemblyAI, and Deepgram**, with local WAV recordings, transcript history, and word-frequency statistics.
 
-[Website and install guide](https://sigmakib2.github.io/dictation-desk/) · [Plain-text guide for agents](docs/llms.txt)
+[Website](https://sigmakib2.github.io/dictation-desk/) · [Installation](https://sigmakib2.github.io/dictation-desk/install/) · [Providers](https://sigmakib2.github.io/dictation-desk/providers/) · [User guide](https://sigmakib2.github.io/dictation-desk/guide/) · [Documentation for agents](https://sigmakib2.github.io/dictation-desk/llms.txt)
 
 ## Quick start on Ubuntu
 
@@ -64,3 +64,7 @@ Run the UI from the checkout with `/usr/bin/python3 -B history_app.py`. The desk
 ## GitHub Pages
 
 Preview the site locally with `python3 -m http.server --directory docs`, then open `http://localhost:8000/`. In GitHub, set **Settings → Pages → Build and deployment** to **Deploy from a branch**, with **main** and **/docs** selected. The site entry point is `docs/index.html`.
+
+The website serves static HTML. Keep installation commands, provider details, and data paths in sync with [the plain-text guide](docs/llms-full.txt). When adding a public page, link it from the documentation, give it a unique title and a canonical URL, and update [the sitemap](docs/sitemap.xml) and [agent index](docs/llms.txt).
+
+For search reporting, verify the project’s full URL as a URL-prefix property in Google Search Console and submit `sitemap.xml`. The project is hosted under `/dictation-desk/`. Crawler rules apply at the host’s `/robots.txt`, outside this repository’s Pages path.

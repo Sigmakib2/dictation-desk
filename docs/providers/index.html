@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcription Providers and API Keys · Dictation Desk</title>
+  <meta name="description" content="Compare Groq Whisper, Gemini, AssemblyAI, and Deepgram in Dictation Desk. Learn how to add and test a provider key, switch providers, and retry saved WAVs.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#131024">
+  <link rel="canonical" href="https://sigmakib2.github.io/dictation-desk/providers/">
+  <link rel="icon" href="../assets/core.png" type="image/png">
+  <link rel="alternate" href="../llms.txt" type="text/plain" title="Dictation Desk documentation index for AI agents">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dictation Desk">
+  <meta property="og:title" content="Transcription Providers and API Keys · Dictation Desk">
+  <meta property="og:description" content="Compare Groq Whisper, Gemini, AssemblyAI, and Deepgram in Dictation Desk. Learn how to add and test a provider key, switch providers, and retry saved WAVs.">
+  <meta property="og:url" content="https://sigmakib2.github.io/dictation-desk/providers/">
+  <meta property="og:image" content="https://sigmakib2.github.io/dictation-desk/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dictation Desk · Voice typing for GNOME Wayland, with the Core mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://sigmakib2.github.io/dictation-desk/providers/#page",
+      "url": "https://sigmakib2.github.io/dictation-desk/providers/",
+      "name": "Transcription Providers and API Keys · Dictation Desk",
+      "description": "Compare Groq Whisper, Gemini, AssemblyAI, and Deepgram in Dictation Desk. Learn how to add and test a provider key, switch providers, and retry saved WAVs.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/#website"
+      },
+      "about": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/providers/#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigmakib2.github.io/dictation-desk/#website",
+      "url": "https://sigmakib2.github.io/dictation-desk/",
+      "name": "Dictation Desk",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigmakib2.github.io/dictation-desk/providers/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dictation Desk",
+          "item": "https://sigmakib2.github.io/dictation-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Providers",
+          "item": "https://sigmakib2.github.io/dictation-desk/providers/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../assets/core.png" width="36" height="36" alt=""> Dictation Desk</a>
+    <nav aria-label="Main navigation">
+      <a href="../">Overview</a>
+      <a href="../install/">Install</a>
+      <a href="../providers/" aria-current="page">Providers</a>
+      <a href="../guide/">User guide</a>
+      <a class="repo" href="https://github.com/Sigmakib2/dictation-desk"><img src="../assets/github-invertocat-white.svg" width="16" height="16" alt=""> GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Dictation Desk</a><span aria-hidden="true">/</span><span aria-current="page">Providers</span></nav>
+
+    <article class="doc">
+      <header class="doc-header">
+        <h1>Transcription providers and API keys</h1>
+        <p>Dictation Desk sends a saved WAV to one selected cloud transcription provider at a time. Create your own key and check the provider’s account limits and pricing before use.</p>
+      </header>
+
+      <section aria-labelledby="models">
+        <h2 id="models">Supported providers</h2>
+        <div class="table-scroll" role="region" aria-label="Provider comparison" tabindex="0">
+          <table>
+            <caption>Models used by Dictation Desk and links to each provider</caption>
+            <thead><tr><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">API key</th><th scope="col">Usage and pricing</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Groq</th><td>Whisper Large v3 Turbo</td><td><a href="https://console.groq.com/keys">Groq API keys</a></td><td><a href="https://console.groq.com/docs/rate-limits">Groq rate limits</a></td></tr>
+              <tr><th scope="row">Gemini</th><td>Gemini 3.1 Flash-Lite</td><td><a href="https://aistudio.google.com/apikey">Google AI Studio API keys</a></td><td><a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
+              <tr><th scope="row">AssemblyAI</th><td>STT-3.7 with Universal-2 fallback</td><td><a href="https://www.assemblyai.com/dashboard">AssemblyAI dashboard</a></td><td><a href="https://www.assemblyai.com/pricing">AssemblyAI pricing</a></td></tr>
+              <tr><th scope="row">Deepgram</th><td>Nova-3</td><td><a href="https://console.deepgram.com/">Deepgram console</a></td><td><a href="https://deepgram.com/pricing">Deepgram pricing</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="configure">
+        <h2 id="configure">Add a key and select a provider</h2>
+        <ol class="steps">
+          <li>Open <strong>Providers</strong> in Dictation Desk.</li>
+          <li>Find your provider, choose <strong>Add key</strong> or <strong>Replace key</strong>, and enter the key in the app.</li>
+          <li>Choose <strong>Save and test</strong>. The green <strong>Key verified</strong> status confirms that the access check passed.</li>
+          <li>Choose <strong>Use provider</strong> to make it active. The header shows which provider is selected.</li>
+        </ol>
+        <p><strong>Test key</strong> checks API access without uploading audio. Try a short recording to verify transcription end to end.</p>
+      </section>
+
+      <section aria-labelledby="env">
+        <h2 id="env">Configure through the process environment</h2>
+        <p>For terminal launches, the app also reads <code>GROQ_API_KEY</code>, <code>GEMINI_API_KEY</code>, <code>ASSEMBLYAI_API_KEY</code>, and <code>DEEPGRAM_API_KEY</code>. A key in the app’s process environment takes precedence over its saved key. Use the Providers form for normal desktop launches.</p>
+      </section>
+
+      <section aria-labelledby="errors">
+        <h2 id="errors">Provider access errors and saved clips</h2>
+        <p>If an API request returns an access error such as HTTP 403, check the key, its project permissions, and access to the configured model. Use <strong>Test key</strong> after changing the configuration. For a usage-limit error, check the provider’s quota or choose another provider.</p>
+        <p>To retry failed or unsatisfactory transcription, choose the provider you want, reopen <strong>Recordings</strong>, select the clip, and click <strong>Retry transcription</strong>. This sends the saved WAV to the active provider. See <a href="../guide/#data">what stays on your device</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <a href="../">Dictation Desk</a>
+    <div><a href="../llms.txt">Agent documentation</a><a href="https://github.com/Sigmakib2/dictation-desk">Source on GitHub</a><a href="https://github.com/Sigmakib2/dictation-desk/issues">Report an issue</a></div>
+  </footer>
+</body>
+</html>

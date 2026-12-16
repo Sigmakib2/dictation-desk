@@ -95,3 +95,34 @@ details p { margin-top: 8px; overflow-wrap: anywhere; }
   .top, .footer { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 10px; gap: 8px; }
   .top nav { gap: 9px 14px; flex-wrap: wrap; }
 }
+.top nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--cyan); }
+.feature-title { font-size: 1.45rem; margin-bottom: 14px; }
+.workflow { list-style: none; margin: 0; padding-inline-start: 0; }
+.workflow > li { padding: 17px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.workflow h3 { margin: 0 0 6px; font-size: 1rem; }
+.document-links { padding-inline-start: 20px; }
+nav.document-links { padding-inline-start: 0; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 26px; color: var(--muted); font-size: .9rem; }
+.doc { max-width: 80ch; padding-bottom: 32px; }
+.doc-header { margin: 0 0 26px; }
+.doc h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.055em; margin-bottom: 12px; }
+.doc p, .doc dd { color: var(--muted); }
+.doc-header > p { font-size: 1.12rem; max-width: 65ch; }
+.doc section { border-top: 1px solid var(--line); padding-block: 22px; }
+.doc h2 { margin-bottom: 10px; font-size: 1.5rem; line-height: 1.2; }
+.doc h3 { margin: 18px 0 5px; font-size: 1.06rem; }
+.doc p + p, .doc .snippet + p { margin-top: 12px; }
+.doc .snippet { margin-top: 14px; }
+.doc p > code, .paths code { overflow-wrap: anywhere; }
+.facts { margin: 0 0 14px; display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 9px 15px; }
+.facts dt { font-weight: 650; }
+.facts dd { margin: 0; min-width: 0; }
+.table-scroll { overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; text-align: left; }
+.doc caption { text-align: left; color: var(--muted); padding-bottom: 8px; font-size: .9rem; }
+.doc th, .doc td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.doc thead { background: var(--panel); }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; gap: 3px; }
+  .facts dd { margin-bottom: 8px; }
+}

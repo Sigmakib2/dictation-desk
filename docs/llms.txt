@@ -1,31 +1,19 @@
 # Dictation Desk
 
-> Linux voice typing for GNOME Wayland. Record from the floating Core control, transcribe with your choice of provider, and keep local audio and transcript history.
+> Dictation Desk is a Linux voice typing app for GNOME Wayland. The floating Core control records speech, a selected cloud provider transcribes it, and the app attempts to paste the transcript at the focused text cursor. WAV recordings and transcript history are stored locally.
 
-- [Repository and README](https://github.com/Sigmakib2/dictation-desk)
-- [Install and usage guide](https://sigmakib2.github.io/dictation-desk/)
-- [Issue tracker](https://github.com/Sigmakib2/dictation-desk/issues)
+The documented setup uses Ubuntu 26.04 with GNOME 50 on Wayland and XWayland for the floating control. Transcription requires internet access and one provider API key. A person can enter the key directly in the desktop app.
 
-## Install on the user's device
+## Documentation
 
-Check for Ubuntu and a local GNOME Wayland desktop session with XWayland. The documented setup was tested on Ubuntu 26.04 with GNOME 50. Use the desktop user's terminal. Reuse an existing checkout if present. Run only the system package installation with elevated privileges.
+- [Overview](https://sigmakib2.github.io/dictation-desk/): What Dictation Desk does and a copyable prompt for guided installation.
+- [Install on Ubuntu](https://sigmakib2.github.io/dictation-desk/install/): System requirements, exact commands, launcher registration, verification, and updates.
+- [Providers and API keys](https://sigmakib2.github.io/dictation-desk/providers/): Supported models, key locations, access tests, and how to switch providers.
+- [User guide](https://sigmakib2.github.io/dictation-desk/guide/): Record and paste, replay and retry WAVs, view word counts, and find local files.
+- [Troubleshooting](https://sigmakib2.github.io/dictation-desk/guide/#troubleshooting): Microphone, provider, automatic paste, and launcher problems.
+- [Complete plain-text guide](https://sigmakib2.github.io/dictation-desk/llms-full.txt): Setup and usage details in a single file.
 
-    sudo apt install git python3-gi gir1.2-gtk-3.0 pipewire-bin wl-clipboard libei1 xwayland zenity
-    git clone https://github.com/Sigmakib2/dictation-desk.git
-    cd dictation-desk
-    /usr/bin/python3 install.py
+## Source and support
 
-The installer registers Dictation Desk in the GNOME application launcher and points it at the checkout. If the checkout moves, rerun the installer. Launch from the app menu or try `gtk-launch io.geminiflow.Desktop` in the desktop session.
-
-## Configure and verify
-
-1. Open Providers. The user adds their own API key for Groq, Gemini, AssemblyAI, or Deepgram in the app. Use Save and test, confirm Key verified, then choose Use provider. Keep API keys out of the chat and terminal logs.
-2. Click Show Dictate, leave a text box focused, and click the waveform under Core. Speak a short test phrase, then click the square to stop.
-3. Check whether the transcript pastes at the caret. If needed, use Copy in Core's transcript preview and paste manually.
-4. Open Recordings to verify the WAV and transcript. Retry transcription from this panel if the provider returns an error.
-
-## Data and provider behavior
-
-- The app saves a WAV locally before sending audio to the active cloud provider. Test key checks API access without uploading audio.
-- Recordings and SQLite history default to `~/.local/share/gemini-flow/`. Keys and preferences default to `~/.config/gemini-flow/`. XDG data and config overrides are respected.
-- Provider quotas and charges depend on the user's provider account. Dashboard calculations run locally.
+- [GitHub repository](https://github.com/Sigmakib2/dictation-desk): Source and README.
+- [Issue tracker](https://github.com/Sigmakib2/dictation-desk/issues): Bugs and feature requests.

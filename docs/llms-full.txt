@@ -1,0 +1,66 @@
+# Dictation Desk setup and user guide
+
+> Dictation Desk is a Linux desktop app for voice typing on GNOME Wayland. Core is the floating recording control. The app records a local WAV, sends it to a chosen cloud transcription provider, and attempts to paste the resulting text at the focused cursor.
+
+Documentation index: https://sigmakib2.github.io/dictation-desk/llms.txt
+Source: https://github.com/Sigmakib2/dictation-desk
+
+## Requirements and installation
+
+Canonical guide: https://sigmakib2.github.io/dictation-desk/install/
+
+The documented setup uses Ubuntu 26.04 with GNOME 50 on Wayland. Use a terminal in the user's local graphical session with XWayland enabled, a working microphone, an internet connection, and one supported provider API key. Check the desktop session with `echo "$XDG_SESSION_TYPE"`; the documented setup returns `wayland`.
+
+Run only the package installation with sudo. Reuse an existing checkout if one is already present. Run the installer as the user's regular desktop account.
+
+```sh
+sudo apt install git python3-gi gir1.2-gtk-3.0 pipewire-bin wl-clipboard libei1 xwayland zenity
+git clone https://github.com/Sigmakib2/dictation-desk.git
+cd dictation-desk
+/usr/bin/python3 install.py
+```
+
+The installer registers the app menu entry and D-Bus service. Open Dictation Desk from the app menu or use `gtk-launch io.geminiflow.Desktop` in the desktop session. Keep the checkout in place. If it moves, rerun the installer in the new location. To update, close the main window and Core, run `git pull --ff-only` in the checkout, and rerun the installer.
+
+## Providers and API keys
+
+Canonical guide: https://sigmakib2.github.io/dictation-desk/providers/
+
+| Provider | Model | User key page | Process environment variable |
+| --- | --- | --- | --- |
+| Groq | Whisper Large v3 Turbo | https://console.groq.com/keys | GROQ_API_KEY |
+| Gemini | Gemini 3.1 Flash-Lite | https://aistudio.google.com/apikey | GEMINI_API_KEY |
+| AssemblyAI | STT-3.7 with Universal-2 fallback | https://www.assemblyai.com/dashboard | ASSEMBLYAI_API_KEY |
+| Deepgram | Nova-3 | https://console.deepgram.com/ | DEEPGRAM_API_KEY |
+
+Open Providers, choose Add key or Replace key, and let the user enter the key directly in the app. Choose Save and test. After Key verified appears, select Use provider. Keep keys out of chat, logs, and the repository. An environment variable in the app's process takes precedence over the corresponding saved key. Test key checks provider access without uploading audio. Provider charges and quotas depend on the account.
+
+## Verify recording, transcription, and paste
+
+Canonical guide: https://sigmakib2.github.io/dictation-desk/guide/#record
+
+1. Open a text editor and focus a text field.
+2. Choose Show Dictate to display Core if it is hidden. Return focus to the editor, click the waveform below Core, and say a short test phrase.
+3. Click the square to stop. The recording limit is two minutes. Keep the target text field focused so the app can attempt automatic paste.
+4. If automatic paste fails, use Copy from Core's transcript preview and paste manually.
+5. In Recordings, check that the clip can be played and has a transcript. The Dashboard counts words in saved transcripts locally.
+
+Drag Core itself to move it, and use the grid button to open the main window. To retry a saved recording, choose the intended provider in Providers, then select the clip in Recordings and choose Retry transcription.
+
+## Local data and cloud processing
+
+Canonical guide: https://sigmakib2.github.io/dictation-desk/guide/#data
+
+- WAV files default to `~/.local/share/gemini-flow/recordings/`.
+- The SQLite database defaults to `~/.local/share/gemini-flow/history.sqlite3`.
+- Provider keys and preferences default to `~/.config/gemini-flow/`.
+- The app respects XDG_DATA_HOME and XDG_CONFIG_HOME. It saves the recording locally first and sends the WAV to the selected cloud provider for transcription.
+
+## Troubleshooting
+
+Canonical guide: https://sigmakib2.github.io/dictation-desk/guide/#troubleshooting
+
+- A silent or missing clip: check GNOME Settings → Sound → Input and verify that `command -v pw-record` returns a path.
+- An access error such as HTTP 403: use Test key, then check project permissions and model access. For usage-limit errors, check the provider quota or choose another provider. Retry the saved recording after correcting the provider setup.
+- The transcript is ready but the target is empty: use Copy in Core's preview or Copy transcript in Recordings and paste into the focused app. Most text editors use Ctrl+V; many terminal emulators use Ctrl+Shift+V.
+- The launcher fails: rerun `/usr/bin/python3 install.py` from the checkout. Run `/usr/bin/python3 -B history_app.py` from the checkout to see startup errors in the terminal.

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Dictation Desk on Ubuntu and GNOME Wayland</title>
+  <meta name="description" content="Install Dictation Desk on Ubuntu with GNOME Wayland. Check system requirements, install dependencies, register the desktop launcher, and verify your first dictation.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#131024">
+  <link rel="canonical" href="https://sigmakib2.github.io/dictation-desk/install/">
+  <link rel="icon" href="../assets/core.png" type="image/png">
+  <link rel="alternate" href="../llms.txt" type="text/plain" title="Dictation Desk documentation index for AI agents">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dictation Desk">
+  <meta property="og:title" content="Install Dictation Desk on Ubuntu and GNOME Wayland">
+  <meta property="og:description" content="Install Dictation Desk on Ubuntu with GNOME Wayland. Check system requirements, install dependencies, register the desktop launcher, and verify your first dictation.">
+  <meta property="og:url" content="https://sigmakib2.github.io/dictation-desk/install/">
+  <meta property="og:image" content="https://sigmakib2.github.io/dictation-desk/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dictation Desk · Voice typing for GNOME Wayland, with the Core mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://sigmakib2.github.io/dictation-desk/install/#page",
+      "url": "https://sigmakib2.github.io/dictation-desk/install/",
+      "name": "Install Dictation Desk on Ubuntu and GNOME Wayland",
+      "description": "Install Dictation Desk on Ubuntu with GNOME Wayland. Check system requirements, install dependencies, register the desktop launcher, and verify your first dictation.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/#website"
+      },
+      "about": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://sigmakib2.github.io/dictation-desk/install/#breadcrumb"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigmakib2.github.io/dictation-desk/#website",
+      "url": "https://sigmakib2.github.io/dictation-desk/",
+      "name": "Dictation Desk",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigmakib2.github.io/dictation-desk/install/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dictation Desk",
+          "item": "https://sigmakib2.github.io/dictation-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Install",
+          "item": "https://sigmakib2.github.io/dictation-desk/install/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../assets/core.png" width="36" height="36" alt=""> Dictation Desk</a>
+    <nav aria-label="Main navigation">
+      <a href="../">Overview</a>
+      <a href="../install/" aria-current="page">Install</a>
+      <a href="../providers/">Providers</a>
+      <a href="../guide/">User guide</a>
+      <a class="repo" href="https://github.com/Sigmakib2/dictation-desk"><img src="../assets/github-invertocat-white.svg" width="16" height="16" alt=""> GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Dictation Desk</a><span aria-hidden="true">/</span><span aria-current="page">Install</span></nav>
+
+    <article class="doc">
+      <header class="doc-header">
+        <h1>Install Dictation Desk on Ubuntu</h1>
+        <p>Install the system dependencies, clone the GitHub repository, and register Dictation Desk in your GNOME application launcher.</p>
+      </header>
+
+      <section aria-labelledby="requirements">
+        <h2 id="requirements">System requirements</h2>
+        <dl class="facts">
+          <dt>Tested environment</dt><dd>Ubuntu 26.04 with GNOME 50 on Wayland.</dd>
+          <dt>Desktop session</dt><dd>A local GNOME Wayland session with XWayland enabled for the floating Core control.</dd>
+          <dt>Audio and clipboard</dt><dd>A microphone, PipeWire for recording, and <code>wl-copy</code> from <code>wl-clipboard</code>.</dd>
+          <dt>Transcription</dt><dd>An internet connection and one <a href="../providers/">supported provider API key</a>.</dd>
+        </dl>
+        <p>If you’re unsure about your session, run <code>echo "$XDG_SESSION_TYPE"</code> in the desktop terminal. The documented setup returns <code>wayland</code>. Other Linux desktops and distributions can require different dependencies and paste behavior.</p>
+      </section>
+
+      <section aria-labelledby="commands">
+        <h2 id="commands">Install and launch</h2>
+        <p>Open a terminal in your GNOME session. The package install uses <code>sudo</code>. Run the cloning and launcher registration as your regular desktop user. If you already have a checkout, change into that directory instead of cloning again.</p>
+        <div class="snippet">
+        <div class="snippet-bar"><span>Terminal</span><button type="button" data-copy="install-commands" hidden>Copy commands</button></div>
+        <pre><code id="install-commands">sudo apt install git python3-gi gir1.2-gtk-3.0 pipewire-bin wl-clipboard libei1 xwayland zenity
+git clone https://github.com/Sigmakib2/dictation-desk.git
+cd dictation-desk
+/usr/bin/python3 install.py</code></pre>
+      </div>
+        <p>Open <strong>Dictation Desk</strong> from the application launcher. You can also run <code>gtk-launch io.geminiflow.Desktop</code> from your desktop terminal.</p>
+        <p>The launcher points to the checkout. If you move it, rerun <code>/usr/bin/python3 install.py</code> in the new location.</p>
+      </section>
+
+      <section aria-labelledby="verify">
+        <h2 id="verify">Verify the installation</h2>
+        <ol class="steps">
+          <li><a href="../providers/#configure">Set up and verify a transcription provider</a> in the <strong>Providers</strong> tab.</li>
+          <li>Open any text editor, focus its document, and <a href="../guide/#record">try a short dictation with Core</a>.</li>
+          <li>Open <strong>Recordings</strong> and check that the clip can be played and has a transcript. If automatic paste fails, use <strong>Copy</strong> in Core’s preview.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="update">
+        <h2 id="update">Update your installation</h2>
+        <p>Close the main window and Core. From your existing checkout, run <code>git pull --ff-only</code>, then run <code>/usr/bin/python3 install.py</code> again to refresh the launcher. Reopen Dictation Desk from GNOME.</p>
+        <p>If the launcher still fails, run <code>/usr/bin/python3 -B history_app.py</code> from the checkout to see startup errors in your terminal. See the <a href="../guide/#troubleshooting">troubleshooting guide</a> for recording, provider, and paste issues.</p>
+      </section>
+    </article>
+    <div id="copy-status" class="sr-only" role="status"></div>
+  </main>
+
+  <footer class="wrap footer">
+    <a href="../">Dictation Desk</a>
+    <div><a href="../llms.txt">Agent documentation</a><a href="https://github.com/Sigmakib2/dictation-desk">Source on GitHub</a><a href="https://github.com/Sigmakib2/dictation-desk/issues">Report an issue</a></div>
+  </footer>
+</body>
+</html>
