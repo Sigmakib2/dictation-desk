@@ -7,7 +7,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gio, Gtk
 
-from providers import config_dir, write_config
+from .providers import config_dir, write_config
 
 
 MEDIA_SCHEMA = "org.gnome.settings-daemon.plugins.media-keys"
@@ -26,6 +26,7 @@ class ShortcutPreset:
 
 PRESETS = (
     ShortcutPreset("Windows + Shift + D", "<Super><Shift>d", "Press the three keys together."),
+    ShortcutPreset("Left Alt", "Alt_L", "Hold Left Alt to dictate, then release it."),
     ShortcutPreset("Windows + Left Alt", "<Super>Alt_L", "Hold Windows, then press Left Alt."),
     ShortcutPreset("Windows + Right Ctrl", "<Super>Control_R", "Hold Windows, then press Right Ctrl."),
     ShortcutPreset("Ctrl + Windows + Space", "<Control><Super>space", "Press the three keys together."),
@@ -59,6 +60,24 @@ def hold_revision():
         return (config_dir() / HOLD_SETTING).stat().st_mtime_ns
     except FileNotFoundError:
         return None
+
+
+def remove_installed_shortcut(app_id):
+    source = Gio.SettingsSchemaSource.get_default()
+    if source.lookup(MEDIA_SCHEMA, True) and source.lookup(CUSTOM_SCHEMA, True):
+        ShortcutSettings().set_legacy_enabled(False)
+    schema = source.lookup("org.gnome.settings-daemon.global-shortcuts", True)
+    application_schema = source.lookup("org.gnome.settings-daemon.global-shortcuts.application", True)
+    if schema and application_schema:
+        settings = Gio.Settings.new_full(schema, None, None)
+        applications = settings.get_strv("applications")
+        if app_id in applications:
+            settings.set_strv("applications", [item for item in applications if item != app_id])
+        application = Gio.Settings.new_full(
+            application_schema, None, f"/org/gnome/settings-daemon/global-shortcuts/{app_id}/",
+        )
+        application.reset("shortcuts")
+        Gio.Settings.sync()
 
 
 class ShortcutSettings:

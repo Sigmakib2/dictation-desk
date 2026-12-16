@@ -6,7 +6,7 @@ from threading import Thread
 
 from gi.repository import GLib, Gtk
 
-from providers import (
+from .providers import (
     PROVIDERS, active_provider, last_key_check, load_key, save_key,
     save_key_check, select_provider, verify_key,
 )
@@ -26,6 +26,7 @@ class ProviderRow(Gtk.ListBoxRow):
         row.attach(name, 0, 0, 1, 1)
         model = Gtk.Label(label=provider.model, xalign=0)
         model.get_style_context().add_class("dim-label")
+        model.get_style_context().add_class("provider-model")
         model.set_valign(Gtk.Align.START)
         row.attach(model, 0, 1, 1, 1)
         panel.provider_width.add_widget(name)
@@ -58,7 +59,7 @@ class ProviderRow(Gtk.ListBoxRow):
 
     def update_state(self, *, has_key, env_key, checked, checking, active, message):
         style = self.icon.get_style_context()
-        style.remove_class("verified")
+        style.remove_class("provider-verified")
         if checking:
             icon, title = "view-refresh-symbolic", "Checking key…"
         elif not has_key:
@@ -69,7 +70,7 @@ class ProviderRow(Gtk.ListBoxRow):
             icon, title = "dialog-warning-symbolic", "Key check failed"
         else:
             icon, title = "object-select-symbolic", "Key verified"
-            style.add_class("verified")
+            style.add_class("provider-verified")
         note = message
         tooltip = None
         if not note and checked is not None and not checking:
@@ -112,6 +113,7 @@ class ProviderPanel(Gtk.ScrolledWindow):
         hint.get_style_context().add_class("dim-label")
         content.pack_start(hint, False, False, 0)
         rows = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        rows.get_style_context().add_class("providers-list")
         rows.set_header_func(lambda row, previous: row.set_header(Gtk.Separator()) if previous else None)
         content.pack_start(rows, False, False, 0)
         self.rows = {}
@@ -120,10 +122,6 @@ class ProviderPanel(Gtk.ScrolledWindow):
             self.rows[provider_id] = row
             rows.add(row)
 
-        style = Gtk.CssProvider()
-        style.load_from_data(b"#provider-check-icon.verified { color: #2e9b55; }")
-        for row in self.rows.values():
-            row.icon.get_style_context().add_provider(style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.refresh()
 
     def refresh(self, *, check_new=False):
@@ -156,6 +154,7 @@ class ProviderPanel(Gtk.ScrolledWindow):
     def edit_key(self, provider_id):
         provider = PROVIDERS[provider_id]
         dialog = Gtk.Dialog(title=f"{provider.name} API key", transient_for=self.window, modal=True)
+        dialog.get_style_context().add_class("dictation-dialog")
         dialog.add_button("Cancel", Gtk.ResponseType.CANCEL)
         dialog.add_button("Save and test", Gtk.ResponseType.OK)
         dialog.set_default_response(Gtk.ResponseType.OK)

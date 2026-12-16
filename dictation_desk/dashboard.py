@@ -5,31 +5,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, Pango
 
-from dictation_stats import summarize
-
-
-CSS = b"""
-.dictation-dashboard .metric {
-    border: 1px solid alpha(@theme_fg_color, 0.16);
-    border-radius: 10px;
-    padding: 12px 15px;
-}
-.dictation-dashboard .metric-value { font-size: 25px; font-weight: bold; }
-.dictation-dashboard .section-title { font-size: 16px; font-weight: bold; }
-.dictation-dashboard progressbar.vertical trough {
-    min-width: 14px;
-    border: none;
-    border-radius: 4px;
-    background-color: alpha(@theme_fg_color, 0.10);
-}
-.dictation-dashboard progressbar.vertical progress {
-    min-width: 14px;
-    border: none;
-    border-radius: 4px;
-    background-image: none;
-    background-color: @theme_selected_bg_color;
-}
-"""
+from .dictation_stats import summarize
 
 
 def text_label(text="", *, align=0, style=None):
@@ -53,11 +29,6 @@ class Dashboard(Gtk.ScrolledWindow):
         super().__init__()
         self.recordings = ()
         self.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        style = Gtk.CssProvider()
-        style.load_from_data(CSS)
-        Gtk.StyleContext.add_provider_for_screen(
-            self.get_screen(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
-        )
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, margin=20)
         content.get_style_context().add_class("dictation-dashboard")
         self.add(content)
@@ -100,24 +71,27 @@ class Dashboard(Gtk.ScrolledWindow):
 
         self.word_rows = Gtk.ListStore(str, int, int)
         self.word_table = Gtk.TreeView(model=self.word_rows, enable_search=False)
+        self.word_table.get_style_context().add_class("word-count-table")
+        self.word_table.set_grid_lines(Gtk.TreeViewGridLines.HORIZONTAL)
         for index, heading in enumerate(("Word", "Uses", "Recordings")):
-            renderer = Gtk.CellRendererText(xalign=0 if index == 0 else 1, ypad=5)
+            renderer = Gtk.CellRendererText(xalign=0 if index == 0 else 1, xpad=12, ypad=7)
             column = Gtk.TreeViewColumn(heading, renderer, text=index)
             if index == 0:
                 renderer.set_property("ellipsize", Pango.EllipsizeMode.END)
                 column.set_expand(True)
             else:
+                renderer.set_property("family", "monospace")
                 column.set_alignment(1)
-                column.set_min_width(75)
+                column.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
+                column.set_fixed_width(78 if index == 1 else 102)
             self.word_table.append_column(column)
         self.word_table.get_selection().set_mode(Gtk.SelectionMode.NONE)
-        self.word_scroll = Gtk.ScrolledWindow()
-        self.word_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        self.word_scroll.set_min_content_height(215)
-        self.word_scroll.set_no_show_all(True)
-        self.word_scroll.add(self.word_table)
+        self.word_card = Gtk.Frame(shadow_type=Gtk.ShadowType.NONE)
+        self.word_card.get_style_context().add_class("word-count-card")
+        self.word_card.set_no_show_all(True)
+        self.word_card.add(self.word_table)
         self.word_table.show()
-        words_section.pack_start(self.word_scroll, False, False, 0)
+        words_section.pack_start(self.word_card, False, False, 0)
         self.empty_words = text_label(style="dim-label")
         self.empty_words.set_no_show_all(True)
         words_section.pack_start(self.empty_words, False, False, 0)
@@ -145,7 +119,7 @@ class Dashboard(Gtk.ScrolledWindow):
         self.word_rows.clear()
         for entry in stats.frequent_words:
             self.word_rows.append((entry.word, entry.occurrences, entry.recordings))
-        self.word_scroll.set_visible(bool(stats.frequent_words))
+        self.word_card.set_visible(bool(stats.frequent_words))
         self.empty_words.set_text("No repeated words in this period.")
         self.empty_words.set_visible(not stats.frequent_words)
 

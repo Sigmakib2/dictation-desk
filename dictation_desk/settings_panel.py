@@ -2,8 +2,8 @@
 
 from gi.repository import Gtk
 
-from push_to_talk import status
-from shortcut_settings import PRESETS, ShortcutSettings, hold_preference, parse
+from .push_to_talk import status
+from .shortcut_settings import PRESETS, ShortcutSettings, hold_preference, parse
 
 
 class SettingsPanel(Gtk.ScrolledWindow):

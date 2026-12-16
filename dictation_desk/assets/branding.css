@@ -1,0 +1,190 @@
+@define-color core_background #150f2a;
+@define-color core_low #1d1732;
+@define-color core_panel #211b37;
+@define-color core_raised #2c2642;
+@define-color core_line #484551;
+@define-color core_text #e7deff;
+@define-color core_muted #c9c4d3;
+@define-color core_lavender #cabeff;
+@define-color core_ink #321e79;
+@define-color core_cyan #47effc;
+@define-color core_mint #45dfa4;
+
+.dictation-desk,
+.dictation-dialog {
+    background-color: @core_background;
+    color: @core_text;
+    font-family: "Commissioner", "Inter", sans-serif;
+    font-size: 13px;
+}
+.dictation-desk decoration {
+    border: 1px solid @core_line;
+    border-radius: 16px;
+}
+.dictation-desk headerbar,
+.dictation-dialog headerbar {
+    background: @core_low;
+    color: @core_text;
+    border-color: @core_line;
+    box-shadow: none;
+    min-height: 48px;
+    padding: 0 14px;
+}
+.dictation-desk headerbar .title,
+.dictation-desk .core-heading,
+.dictation-desk .metric-value,
+.dictation-desk .section-title {
+    font-family: "Hubot Sans", "Inter Display", sans-serif;
+    font-weight: 700;
+}
+.dictation-desk .core-heading { font-size: 16px; }
+.dictation-desk .recording-title { font-size: 18px; }
+.dictation-desk .dim-label { color: @core_muted; opacity: 1; }
+.dictation-desk .provider-model {
+    font-family: "Chivo Mono", "Cascadia Mono", monospace;
+    font-size: 12px;
+}
+.dictation-desk notebook,
+.dictation-desk notebook > stack { background-color: @core_background; }
+.dictation-desk notebook > header {
+    background: @core_low;
+    border-bottom: 1px solid @core_line;
+    box-shadow: none;
+    padding: 0 14px;
+}
+.dictation-desk notebook > header tab {
+    color: @core_muted;
+    border: none;
+    border-bottom: 2px solid transparent;
+    box-shadow: none;
+    min-height: 42px;
+    padding: 0 14px;
+    font-weight: 600;
+}
+.dictation-desk notebook > header tab:hover { background-color: @core_panel; }
+.dictation-desk notebook > header tab:checked {
+    border-bottom-color: @core_cyan;
+    color: @core_text;
+}
+.dictation-desk .recordings-rail,
+.dictation-desk .recordings-list {
+    background-color: @core_low;
+}
+.dictation-desk paned > separator {
+    background: @core_line;
+    border: 0;
+    margin: 0;
+    min-width: 1px;
+    padding: 0;
+}
+.dictation-desk .rail-heading { padding: 0 0 11px; }
+.dictation-desk .recordings-list row {
+    color: @core_text;
+    border-top: 1px solid alpha(@core_line, 0.65);
+    transition: background-color 120ms ease-out;
+}
+.dictation-desk .recordings-list row:hover { background: @core_panel; }
+.dictation-desk .recordings-list row:selected { background: @core_raised; }
+.dictation-desk .recordings-list row .selection-dot { opacity: 0; }
+.dictation-desk .recordings-list row:selected .selection-dot { opacity: 1; }
+.dictation-desk .selection-dot,
+.dictation-desk .dictate-dot,
+.dictation-desk .play-mark { color: @core_cyan; }
+.dictation-desk .selection-dot, .dictation-desk .dictate-dot { font-size: 10px; }
+.dictation-desk .transcript-card {
+    background-color: @core_low;
+    border: 1px solid @core_line;
+    border-radius: 12px;
+    padding: 5px;
+}
+.dictation-desk .transcript-card textview,
+.dictation-desk .transcript-card textview text {
+    color: @core_text;
+    background-color: @core_low;
+    font-size: 14px;
+}
+.dictation-desk textview text selection {
+    background-color: @core_lavender;
+    color: @core_ink;
+}
+.dictation-desk button,
+.dictation-dialog button {
+    color: @core_text;
+    background: @core_raised;
+    border: 1px solid @core_line;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+    font-weight: 600;
+    transition: background-color 120ms ease-out;
+}
+.dictation-desk button:hover,
+.dictation-dialog button:hover { background: #3b3552; }
+.dictation-desk button:disabled { opacity: 0.58; }
+.dictation-desk button.titlebutton {
+    background: @core_raised;
+    border-color: transparent;
+    border-radius: 999px;
+    min-width: 21px;
+    min-height: 21px;
+    padding: 1px;
+}
+.dictation-desk button.provider-chip { border-radius: 999px; }
+.dictation-desk button.github-star { color: @core_text; }
+.dictation-desk button.core-primary,
+.dictation-dialog button.suggested-action {
+    background: @core_lavender;
+    color: @core_ink;
+    border-color: transparent;
+}
+.dictation-desk button.core-primary:hover { background: #ddd3ff; }
+.dictation-desk .providers-list,
+.dictation-desk treeview.view {
+    background: @core_low;
+    color: @core_text;
+}
+.dictation-desk .providers-list {
+    border: 1px solid @core_line;
+    border-radius: 12px;
+}
+.dictation-desk .word-count-card {
+    background-color: @core_low;
+    border: 1px solid @core_line;
+    border-radius: 10px;
+    padding: 4px;
+}
+.dictation-desk .word-count-table header button {
+    background: @core_panel;
+    border: 0;
+    border-bottom: 1px solid @core_line;
+    border-radius: 0;
+    color: @core_muted;
+    padding: 6px 12px;
+    box-shadow: none;
+}
+.dictation-desk .word-count-table.separator {
+    color: alpha(@core_line, 0.6);
+}
+.dictation-desk .provider-verified { color: @core_mint; }
+.dictation-desk .metric {
+    background: @core_low;
+    border: 1px solid @core_line;
+    border-radius: 12px;
+    padding: 12px 15px;
+}
+.dictation-desk .metric-value { font-size: 25px; }
+.dictation-desk .section-title { font-size: 16px; }
+.dictation-desk progressbar.vertical trough {
+    min-width: 14px;
+    background: @core_raised;
+    border: none;
+    border-radius: 4px;
+}
+.dictation-desk progressbar.vertical progress {
+    min-width: 14px;
+    background: @core_cyan;
+    border: none;
+    border-radius: 4px;
+}
+.dictation-desk button:focus,
+.dictation-dialog entry:focus { outline: 2px solid @core_cyan; }

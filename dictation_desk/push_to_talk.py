@@ -12,9 +12,9 @@ from uuid import uuid4
 
 from gi.repository import Gio, GLib, GLibUnix
 
-from gemini_flow import active_phase, notify, runtime_dir
-from modifier_release import ModifierRelease, required_modifiers
-from shortcut_settings import PRESETS, ShortcutSettings, hold_preference, hold_revision, parse
+from .gemini_flow import active_phase, notify, runtime_dir
+from .modifier_release import ModifierRelease, required_modifiers
+from .shortcut_settings import PRESETS, ShortcutSettings, hold_preference, hold_revision, parse
 
 
 APP_ID = "io.geminiflow.Desktop"
@@ -103,7 +103,7 @@ class PushToTalk:
             raise RuntimeError("GNOME did not approve the shortcut. Click Apply shortcut to try again.")
         return result
 
-    def update_cached_binding(self, binding):
+    def update_cached_binding(self, binding, description):
         schema = Gio.SettingsSchemaSource.get_default().lookup(
             "org.gnome.settings-daemon.global-shortcuts.application", True,
         )
@@ -122,8 +122,12 @@ class PushToTalk:
             if key == SHORTCUT_ID and "shortcuts" in properties:
                 current = properties["shortcuts"].unpack()
                 # An existing approved binding can be changed by the explicit preset choice.
-                if current and parse(current[0]) != parse(binding):
+                if current and (
+                    parse(current[0]) != parse(binding)
+                    or properties.get("description") != GLib.Variant("s", description)
+                ):
                     properties["shortcuts"] = GLib.Variant("as", [binding])
+                    properties["description"] = GLib.Variant("s", description)
                     changed = True
             rebuilt.append((key, properties))
         if changed:
@@ -144,14 +148,15 @@ class PushToTalk:
                       GLib.Variant("(sa{sv})", (APP_ID, {})))
             self.registered = True
         self.desktop.set_legacy_enabled(False)
-        self.update_cached_binding(binding)
+        description = f"Hold to dictate ({preset.title})"
+        self.update_cached_binding(binding, description)
         session_token = "dictation_" + uuid4().hex
         created = self.request("CreateSession", lambda options: GLib.Variant(
             "(a{sv})", ({**options, "session_handle_token": GLib.Variant("s", session_token)},),
         ))
         self.session = created["session_handle"]
         payload = [(SHORTCUT_ID, {
-            "description": GLib.Variant("s", f"Hold to dictate ({preset.title})"),
+            "description": GLib.Variant("s", description),
             "preferred_trigger": GLib.Variant("s", portal_trigger(binding)),
         })]
         bound = self.request("BindShortcuts", lambda options: GLib.Variant(
@@ -217,7 +222,7 @@ class PushToTalk:
                         notify(f"Could not detect release of the modifier shortcut. {error}")
                         return
                 self.worker = subprocess.Popen(
-                    [sys.executable, "-B", str(Path(__file__).with_name("gemini_flow.py")), "hold"],
+                    [sys.executable, "-B", str(Path(__file__).resolve().parents[1] / "gemini_flow.py"), "hold"],
                     stdin=subprocess.PIPE,
                 )
         else:

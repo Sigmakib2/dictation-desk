@@ -91,6 +91,12 @@ def save_result(path, status, *, transcript=None, provider=None, detail=None):
         """, (status, transcript, provider, detail, time.time(), str(path.resolve())))
 
 
+def get_transcript(path):
+    with connect() as db:
+        row = db.execute("SELECT transcript FROM recordings WHERE path = ?", (str(path),)).fetchone()
+    return row[0] if row else None
+
+
 def list_recordings():
     with connect() as db:
         known_paths = {row[0] for row in db.execute("SELECT path FROM recordings")}
