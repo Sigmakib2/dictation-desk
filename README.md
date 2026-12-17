@@ -44,6 +44,18 @@ The app saves a local WAV before sending audio to your selected provider. WAV fi
 
 ## Screenshots
 
+### Recording with Core
+
+Click the waveform below Core to start recording. The pink stop button appears while Core is listening.
+
+![Core floating over a blank GNOME text editor with the pink stop button visible](docs/assets/screenshots/core-recording.png)
+
+### Transcript in the editor
+
+After transcription, Dictation Desk attempts to paste into the focused editor. Core’s preview also lets you copy the result.
+
+![Dictated sentence pasted into the GNOME text editor beside Core’s transcript preview and Copy button](docs/assets/screenshots/core-transcript-preview.png)
+
 ### Recordings and transcripts
 
 Select a clip to play the original audio, retry transcription, or copy its text.
