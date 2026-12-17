@@ -100,6 +100,17 @@ details p { margin-top: 8px; overflow-wrap: anywhere; }
 .workflow { list-style: none; margin: 0; padding-inline-start: 0; }
 .workflow > li { padding: 17px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
 .workflow h3 { margin: 0 0 6px; font-size: 1rem; }
+.screenshots { border-top: 1px solid var(--line); padding-block: 36px; }
+.screenshot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.screenshot-grid figure { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.screenshot-grid figure > a { display: grid; place-items: center; flex: 1; aspect-ratio: 1104 / 793; background: #000; border-radius: 9px 9px 0 0; }
+.screenshot-grid img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.screenshot-grid figcaption { display: block; border-radius: 0 0 9px 9px; }
+.screenshot-grid h3 { margin: 0 0 4px; color: var(--text); font-size: 1rem; }
+@media (max-width: 760px) {
+  .screenshots { padding-block: 28px; }
+  .screenshot-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .document-links { padding-inline-start: 20px; }
 nav.document-links { padding-inline-start: 0; }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 26px; color: var(--muted); font-size: .9rem; }

@@ -42,6 +42,32 @@ The **Test key** action checks provider access without uploading a recording. To
 
 The app saves a local WAV before sending audio to your selected provider. WAV files and the SQLite history live in `~/.local/share/gemini-flow/` by default. Keys and preferences live in `~/.config/gemini-flow/`. The app respects `XDG_DATA_HOME` and `XDG_CONFIG_HOME`. Dashboard calculations run locally.
 
+## Screenshots
+
+### Recordings and transcripts
+
+Select a clip to play the original audio, retry transcription, or copy its text.
+
+![Recordings tab with a selected clip, its transcript, and playback, retry, and copy buttons](docs/assets/screenshots/recordings.png)
+
+### Transcription providers
+
+Add and test an API key, then choose which provider the app should use.
+
+![Providers tab listing Gemini, Groq, AssemblyAI, and Deepgram with key status and selection controls](docs/assets/screenshots/providers.png)
+
+### Dictation activity
+
+See words dictated by day, totals across recordings, and your most-used words.
+
+![Dashboard with a daily word count chart, recording totals, and a most-used words table](docs/assets/screenshots/dashboard.png)
+
+### Local WAV files
+
+Use the folder button in Dictation Desk to find the audio saved on your device.
+
+![GNOME Files showing WAV clips in the local recordings folder](docs/assets/screenshots/local-wav-files.png)
+
 ## Troubleshooting
 
 | Symptom | What to check |
